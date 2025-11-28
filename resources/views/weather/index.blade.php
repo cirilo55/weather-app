@@ -239,34 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     });
 
-    // Geolocation feature (optional enhancement)
-    if (navigator.geolocation) {
-        const geoBtn = document.createElement('button');
-        geoBtn.className = 'btn btn-info btn-sm ms-2';
-        geoBtn.innerHTML = '<i class="fas fa-location-dot me-1"></i>Usar Localização';
-        geoBtn.onclick = function() {
-            navigator.geolocation.getCurrentPosition(function(position) {
-                fetch('{{ route("weather.fetch.coordinates") }}', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                    },
-                    body: JSON.stringify({
-                        latitude: position.coords.latitude,
-                        longitude: position.coords.longitude
-                    })
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        location.reload();
-                    } else {
-                        alert(data.message);
-                    }
-                });
-            });
-        };
+
 
         const searchForm = document.querySelector('form[action="{{ route("weather.fetch.city") }}"]');
         if (searchForm) {

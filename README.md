@@ -130,13 +130,7 @@ A aplicação estará disponível em: http://127.0.0.1:8000
 2. Clique em buscar
 3. Os dados serão salvos no banco e exibidos
 
-### 2. Carregar Cidades Populares
-- Clique em "Atualizar Cidades Populares" para carregar dados de cidades brasileiras
-
-### 3. Usar Localização Atual
-- Clique em "Usar Localização" para buscar dados da sua localização
-
-### 4. Filtrar e Ordenar
+### 2. Filtrar e Ordenar
 - Use os filtros para buscar cidades específicas
 - Ordene por temperatura, umidade, etc.
 
